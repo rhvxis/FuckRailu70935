@@ -1,0 +1,42 @@
+.card-sharing {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.card-sharing button, .card-sharing a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 13px;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: var(--cream);
+  color: var(--ink);
+  font: 750 14px/1.4 var(--font);
+  text-decoration: none;
+}
+.card-sharing .x-post, .card-sharing button[aria-expanded="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+.share-panel {
+  width: 100%;
+}
+.share-preview {
+  display: block;
+  width: min(100%, 200px);
+  height: auto;
+  margin: 4px 0 8px;
+}
+.share-image-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.share-status:not(:empty) {
+  margin: 6px 0;
+  font-size: 14px;
+}
+.card-sharing [hidden] { display: none; }

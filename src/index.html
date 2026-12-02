@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#fffcf3" />
+    <meta
+      name="description"
+      content="脱獄ごっこPROの実況者、プレイヤー、クリエイターをカードで集める無料のファンガチャ。"
+    />
+    <link rel="icon" href="assets/capsule.png" />
+    <link rel="preload" as="image" href="assets/pro-cat-pack.webp" />
+    <title>脱プロ民ガチャ</title>
+    <link rel="stylesheet" href="style.css?v=10" />
+    <script defer src="creators.js?v=13"></script>
+    <script defer src="items.js?v=1"></script>
+    <link rel="stylesheet" href="reveal.css?v=4" />
+    <link rel="stylesheet" href="trade.css?v=6" />
+    <link rel="stylesheet" href="share.css?v=1" />
+    <script defer src="reveal.js?v=2"></script>
+    <script defer src="album.js?v=3"></script>
+    <script defer src="share.js?v=3"></script>
+    <script defer src="market.js?v=2"></script>
+    <script defer src="app.js?v=19"></script>
+    <script defer src="live.js?v=2"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="head-inner">
+        <div class="brand">
+          <img src="assets/capsule.png" width="41" height="41" alt="" />
+          <a href="#gacha" aria-label="脱プロ民ガチャ ホーム">脱プロ民<span class="brand-end">ガチャ</span></a>
+        </div>
+        <nav class="main-nav" aria-label="メインメニュー">
+          <a href="#gacha" data-nav="gacha"><i data-icon="pack"></i>ガチャ</a
+          ><a href="#book" data-nav="book"><i data-icon="book"></i>図鑑</a
+          ><a href="#trade" data-nav="trade"><i data-icon="trade"></i>交換<span class="trade-alert" hidden aria-label="新しい交換結果"></span></a
+          ><a href="#market" data-nav="market"><i data-icon="stack"></i>コンペ</a
+          ><a href="#history" data-nav="history"
+            ><i data-icon="history"></i>履歴</a
+          >
+        </nav>
+        <a href="#book" class="counter" aria-label="獲得したカードを見る"
+          ><i data-icon="stack"></i><span>所持</span><b id="owned-count">0</b
+          ><small>/</small><span class="total-count">–</span></a
+        >
+      </div>
+    </header>
+    <main class="shell" id="main">
+      <section id="gacha-page">
+        <div class="hero panel">
+          <div class="hero-copy">
+            <div class="pack-label">
+              <span class="pixel-mini"></span>常設パック
+            </div>
+            <h1 class="hero-title">
+              <span>脱プロ民</span
+              ><strong>ガチャ<span class="bang">!</span></strong>
+            </h1>
+            <div class="draw-controls">
+              <button class="draw primary" data-draw="1" disabled>
+                <i data-icon="pack"></i>1回引く
+              </button>
+              <span class="daily-remaining" id="daily-remaining" role="status"
+                >本日の残り回数を確認中</span
+              >
+            </div>
+          </div>
+          <div class="pack-scene" aria-hidden="true">
+            <div class="pack-glow"></div>
+            <span class="foil-pack back-pack"
+              ><img src="assets/pro-cat-pack.webp" alt=""
+            /></span>
+            <span class="foil-pack front-pack"
+              ><img src="assets/pro-cat-pack.webp" alt=""
+            /></span>
+            <span class="burst star-one"></span>
+            <span class="burst star-two"></span
+            ><span class="burst star-three"></span>
+          </div>
+        </div>
+        <div id="live-line" role="status" aria-label="カード獲得通知" aria-atomic="true"></div>
+        <div class="hero-meta">
+          <span><i data-icon="history"></i>毎日0時に10回復（日本時間）</span
+          ><button id="rates"><i data-icon="info"></i>排出確率</button>
+        </div>
+        <p class="lg-note">LGはそれぞれ一枚しか手に入りません。</p>
+      </section>
+      <section id="book-page" hidden>
+        <div class="section-row page-head">
+          <h1><i data-icon="book"></i>カード図鑑</h1>
+          <span class="entry-count" id="book-count"></span>
+        </div>
+        <div class="filter-bar">
+          <label class="rarity-select">
+            <span class="sr-only">レアリティ</span>
+            <select id="rarity-filter"><option value="all">全レアリティ</option></select>
+            <i data-icon="down" aria-hidden="true"></i>
+          </label>
+        </div>
+        <div id="book-grid" class="book-grid"></div>
+      </section>
+      <section id="trade-page" hidden>
+        <div class="section-row page-head"><h1><i data-icon="trade"></i>ランダム交換</h1></div>
+        <div id="trade-latest"></div>
+        <div id="trade-board"></div>
+      </section>
+      <section id="market-page" hidden>
+        <div class="section-row page-head"><h1><i data-icon="stack"></i>コンペ</h1><button class="strong-button" data-market="list">1枚出品する</button></div>
+        <div id="market-board"></div>
+      </section>
+      <section id="history-page" hidden>
+        <div class="section-row page-head">
+          <h1><i data-icon="history"></i>ガチャ履歴</h1>
+          <span class="entry-count" id="draw-count"></span>
+        </div>
+        <div id="history-list"></div>
+      </section>
+      <footer class="footer">
+        <span
+          ><img
+            src="assets/capsule.png"
+            alt=""
+            width="22"
+            height="22"
+          />脱プロ民ガチャ</span
+        >
+      </footer>
+    </main>
+    <dialog id="modal" aria-labelledby="dialog-title">
+      <div class="modal-shell">
+        <button class="close-btn" id="close" aria-label="閉じる">
+          <i data-icon="close"></i>
+        </button>
+        <div id="modal-body"></div>
+      </div>
+    </dialog>
+    <dialog id="opening" class="pack-opening" aria-label="パック開封" hidden>
+      <div class="opening-table">
+        <div class="pack-stage">
+          <div class="pull-card" aria-hidden="true">
+            <span class="pull-rank"></span>
+            <img class="pull-icon" alt="" />
+            <strong class="pull-name"></strong>
+          </div>
+          <div class="wrapper-piece wrapper-body" aria-hidden="true"><span class="foil-pack"><img src="assets/pro-cat-pack.webp" alt=""></span></div>
+          <div class="wrapper-piece wrapper-strip" aria-hidden="true"><span class="foil-pack"><img src="assets/pro-cat-pack.webp" alt=""></span></div>
+          <button type="button" class="tear-target" aria-label="パックを開ける"><span class="tear-guide" aria-hidden="true">›</span></button>
+        </div>
+        <p class="tear-hint">横にスワイプ / タップで開封</p>
+        <button type="button" class="pack-skip">スキップ</button>
+      </div>
+    </dialog>
+    <div class="sr-only" id="notice" role="status"></div>
+  </body>
+</html>
