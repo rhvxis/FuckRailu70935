@@ -7,7 +7,7 @@ IDs below are local audit identifiers for this repository, not official CVE assi
 
 | ID | Title | Severity |
 |---|---|---|
-| [008](008-legacy-migration-forgery.md) | Legacy migration adopts client-declared holdings verbatim — forge any non-LG collection, no draws needed | **Critical** |
+| [008](008-legacy-migration-forgery.md) | Legacy migration adopts client-declared holdings (30-card cap per token) — forge any chosen non-LG cards, no draws needed | **Critical** |
 | [001](001-disposable-token-identity.md) | Disposable token identity — daily draw limit is per-token, draws are effectively unlimited | High |
 | [002](002-lg-world-stock-depletion.md) | World-stock LG cards can be script-harvested before legitimate players see them | High |
 | [003](003-unverifiable-draw.md) | Draw is server-side and unverifiable; advertised rates are a client-side display formula only | Medium |

@@ -15,14 +15,17 @@ withdrawn.
 On a token's **first** `load`, the client may attach a `legacy` object — the old
 build's local save — and the server adopts its `counts` as the player's real
 holdings. The only server-side check is that each card ID exists and is not LG.
-Quantities are taken as declared; `total` is silently recomputed from the adopted
-counts; no proof is required that the legacy save ever existed. And because
-identity is a free, client-generated token (CVE/001), "once per token" means
-"as often as you like".
+Quantities are sanitized and adoption is capped at 30 cards total per token
+(round-3 correction, see CVE/008); `total` is silently recomputed from the
+adopted counts; no proof is required that the legacy save ever existed. And
+because identity is a free, client-generated token (CVE/001), "once per token"
+means "as often as you like".
 
-Confirmed live twice with throwaway tokens and zero draws: arbitrary holdings —
-**any quantity of every non-LG card, including all 5 URs** — adopted and
-persisted server-side. The collection economy the server migration was built to
+Confirmed live with throwaway tokens and zero draws: up to 30 chosen cards per
+token — **including all 5 URs** — adopted and persisted server-side; a full
+collection is ~13 tokens plus market consolidation away. Re-verified still
+unpatched on 2026-12-02 23:42 JST, after the operator's public acknowledgment.
+The collection economy the server migration was built to
 protect does not exist. Full write-up: [CVE/008](CVE/008-legacy-migration-forgery.md).
 
 ## 2. The API is three endpoints, not one
