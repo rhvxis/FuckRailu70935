@@ -92,6 +92,35 @@ The catalog is the product in a collection game. Its condition:
 - **What is clean:** zero duplicate IDs, zero duplicate names, and every one of
   the 380 card images is a `.webp` under `assets/people/` or `assets/items/`.
 
+## Round 4 (2026-12-02 night): the rest of the API is, annoyingly, well built
+
+Probed hard for a second major hole after the operator's acknowledgment. All
+negative, all measured live with throwaway tokens:
+
+- **Ownership / IDOR.** Offering, listing, or bidding a card you do not own →
+  `409`. Unlisting, rejecting, accepting, or withdrawing *another player's*
+  market entries → `409`. Bidding on your own listing → `409`. A second bid
+  escrowing the same card → `409` (bids genuinely reserve the card).
+- **Races.** 12 parallel draws → exactly 1 success, daily counter at 1.
+  Parallel double-offer of one card → second rejected by the revision guard.
+  **Cross-user race** (seller `accept` fired simultaneously with bidder
+  `withdraw`, 4 rounds) → exactly one side wins every time; combined card
+  totals stayed at 2 — no duplication, no loss.
+- **Idempotency.** Replaying an exact `requestId` returns the cached response
+  without re-executing; reusing the same UUID under the next revision executes
+  normally. Draw without a `requestId` → `400`.
+- **Input surface.** Unknown action names (admin/grant/reset/claim/…) → `400`.
+  Extra draw fields (`cardId`, `rarity`, `seed`, `force`) are ignored. Token
+  must be 64 hex chars (`401` otherwise); malformed JSON → clean `400`, no
+  stack traces. No hidden functions (`admin`, `stats`, `backup`, `export`,
+  `debug` all `404`); no `.env` / `.git/config` / `netlify.toml` exposure.
+  The share-card function does not reflect unknown IDs into its HTML.
+
+The pattern is consistent: wherever the *current* build's own machinery is
+concerned — revision-checked state transitions, escrow, idempotency — it is
+careful. The one Critical hole (CVE-008) lives in the compatibility path kept
+for the *previous* build's saves. The migration door, not the new walls.
+
 ## Pointers
 
 - [API.md](API.md) — endpoint/action map, code-derived vs measured.
