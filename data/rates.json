@@ -1,0 +1,98 @@
+{
+  "generated": "2026-12-02",
+  "new_build": {
+    "total_cards": 380,
+    "model": "per-card weight {N:10,R:7,SR:4,SSR:2,UR:1} x (100 - LG 0.1) / normalWeight; LG fixed 0.1% total split across remaining stock",
+    "normalWeight": 2583,
+    "rarities": {
+      "UR": {
+        "types": 5,
+        "per_card_pct": 0.0387,
+        "total_pct": 0.193
+      },
+      "SSR": {
+        "types": 24,
+        "per_card_pct": 0.0774,
+        "total_pct": 1.856
+      },
+      "SR": {
+        "types": 87,
+        "per_card_pct": 0.1547,
+        "total_pct": 13.459
+      },
+      "R": {
+        "types": 116,
+        "per_card_pct": 0.2707,
+        "total_pct": 31.405
+      },
+      "N": {
+        "types": 137,
+        "per_card_pct": 0.3868,
+        "total_pct": 52.986
+      },
+      "LG": {
+        "types": 11,
+        "per_card_pct": 0.0091,
+        "total_pct": 0.1
+      }
+    }
+  },
+  "old_build": {
+    "total_cards": 302,
+    "model": "flat per-rarity rates (old app.js rates constant, shared by display and pick())",
+    "rarities": {
+      "UR": {
+        "types": 22,
+        "total_pct": 3
+      },
+      "SSR": {
+        "types": 45,
+        "total_pct": 9
+      },
+      "SR": {
+        "types": 67,
+        "total_pct": 20
+      },
+      "R": {
+        "types": 82,
+        "total_pct": 30
+      },
+      "N": {
+        "types": 86,
+        "total_pct": 38
+      }
+    }
+  },
+  "changes": {
+    "changed_count": 218,
+    "added_count": 78,
+    "removed_count": 0,
+    "added_by_rarity": {
+      "SR": 10,
+      "R": 18,
+      "N": 33,
+      "SSR": 6,
+      "LG": 11
+    },
+    "transition_counts": {
+      "R->SSR": 6,
+      "SR->UR": 1,
+      "R->UR": 2,
+      "SSR->SR": 12,
+      "N->SR": 21,
+      "N->SSR": 7,
+      "SR->SSR": 2,
+      "R->SR": 15,
+      "UR->SR": 6,
+      "SSR->R": 13,
+      "SR->R": 20,
+      "N->R": 29,
+      "UR->R": 7,
+      "R->N": 30,
+      "SSR->N": 17,
+      "UR->N": 8,
+      "SR->N": 21,
+      "N->UR": 1
+    }
+  }
+}
