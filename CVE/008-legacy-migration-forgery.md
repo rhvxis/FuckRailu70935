@@ -72,6 +72,32 @@ of one card → revision guard rejects the second (`409`); 12 parallel draws →
 exactly 1 success, daily counter at 1; draw without a `requestId` → `400`;
 the share-card function does not reflect unknown IDs into its HTML.
 
+## Dynamic verification (2026-12-03 00:0x JST) — proven through the real client UI
+
+The forgery was also demonstrated end-to-end with the genuine client running
+in a headless Chromium (fresh profile, zero draws):
+
+1. Fresh visit: the client created its IndexedDB session
+   (`datsupro-pack-album-v2` / store `album` / key `online-album`), server
+   state `counts {}`, total 0; the UI showed 所持 0 / 380 and 本日あと 10 / 10.
+2. Storage was wiped, the site recreated its DB, and a single old-build save
+   record was planted under the key `player`:
+   `{"counts":{"nicovideo.jp/user/52186396":3,"x.com/alrrrr_s":5},"history":[],"total":8,"daily":{"day":20789,"used":0}}`
+   The `online-album` session key was deleted so the client would start new.
+3. On reload, the **real client itself** sent
+   `POST /.netlify/functions/game {"action":"load","legacy":{…planted counts…}}`
+   (captured on the wire), and the server adopted it: the new session snapshot
+   came back with `counts {"nicovideo.jp/user/52186396":3,"x.com/alrrrr_s":5}`,
+   total 8.
+4. The album UI then displayed **あいさわ (N) ×5** and **キノシタ (UR) ×3** as
+   owned — 2 / 380 種 — with the daily draw counter untouched at 10 / 10.
+
+No API tooling was involved in step 3–4: the stock client code
+(`legacyAlbum()` in `album.js`) packaged the planted save and the stock UI
+rendered the forged holdings. Anyone with DevTools access to their own
+browser can do this in under a minute; no extension or script is required
+beyond pasting one IndexedDB record.
+
 ## Relation to the "fixed" list
 
 This supersedes the earlier "localStorage tampering: fixed" note. The forgery did
