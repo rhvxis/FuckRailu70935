@@ -121,6 +121,22 @@ concerned — revision-checked state transitions, escrow, idempotency — it is
 careful. The one Critical hole (CVE-008) lives in the compatibility path kept
 for the *previous* build's saves. The migration door, not the new walls.
 
+A follow-up brute-force sweep (same night) widened the net and still found
+nothing: ~90 candidate function names (only `game` / `live` / `card` exist),
+~110 candidate action names (no hidden actions), malformed `requestId`
+formats (no colon, negative, float, empty UUID → all `400`), wrong-typed
+parameters (array/object/null/number/10k-char `cardId` → all `400`),
+non-POST methods → `405`, uppercase-hex tokens → `401` (strict lowercase
+validation), `legacy` variants (string/array/null, `__proto__`/`constructor`
+keys dropped as unknown IDs, fake `daily`/`history` **not** adopted, legacy
+on a second `load` or on `draw` ignored), `live` query parameters ignored,
+`card` path traversal / null-byte / oversized IDs → clean `404`, and no
+static residue (no `.js.map` source maps, no `.bak`/`.old`, no
+`package.json`, no `.env`, no `.git/`). The operator's source repository
+does not appear to be public: GitHub code search for the game's distinctive
+strings (`datsupro`, server error messages, the site subdomain) returns no
+matching repository, and no GitHub user matches the operator's handle.
+
 ## Pointers
 
 - [API.md](API.md) — endpoint/action map, code-derived vs measured.
