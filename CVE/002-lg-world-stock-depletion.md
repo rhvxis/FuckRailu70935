@@ -15,7 +15,8 @@ one-per-world.
 ## Evidence
 
 - A fresh token's `load` on 2026-12-02 returned **`remainingLG: 2`** — 9 of the 11
-  types are already gone forever.
+  types are already gone forever. By ~21:05 JST the same day it read **1**: the
+  stock visibly depletes in real time.
 - The rates modal computes the LG row from that server value (`app.js:605-620`):
   label "残り X / 11 種", and `legendaryRate = remainingLG > 0 ? 0.1 : 0` — at zero
   remaining, LG probability is 0%.

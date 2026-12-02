@@ -29,6 +29,9 @@ global `CREATORS` array at load time.
 - Measured with a fresh session on 2026-12-02: **`remainingLG: 2`**. Nine of the
   eleven types have already been drawn by someone and will never appear in the
   gacha again. Which two types remain is not exposed to clients.
+- **Update, later the same day (2026-12-02 ~21:05 JST): `remainingLG: 1`.** One
+  more type was drawn within hours — ten of the eleven are now gone, and exactly
+  one LG type remains drawable, ever, for everyone.
 - While stock remains, LG's combined draw rate is 0.1%, split across the remaining
   types (~0.05% each at 2 remaining). The rates code zeroes it when the stock runs
   out (`src/app.js`, `showRates`: `legendaryRate = remainingLG > 0 ? 0.1 : 0`).
