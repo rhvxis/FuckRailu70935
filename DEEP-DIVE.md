@@ -137,6 +137,31 @@ does not appear to be public: GitHub code search for the game's distinctive
 strings (`datsupro`, server error messages, the site subdomain) returns no
 matching repository, and no GitHub user matches the operator's handle.
 
+## Round 5 (2026-12-03): dynamic verification in a real browser
+
+The stock client was run in headless Chromium (fresh profiles throughout)
+and its wire traffic and IndexedDB state observed directly.
+
+- **CVE-008 through the genuine UI.** Planting one old-save record in
+  IndexedDB (key `player`) made the unmodified client send the legacy
+  migration itself; the album then showed a UR as owned ×3 with zero draws
+  made. Full transcript in [CVE/008](CVE/008-legacy-migration-forgery.md).
+- **Random-trade lifecycle.** An offer that is not kept alive silently
+  expires after roughly 15–20 s: the pending entry vanishes, the card's
+  reservation is released, no receipt is produced. With both sides running
+  the real UI (which pulses every 2 s), two offers matched almost
+  immediately and swapped **atomically and rarity-blind** — an N card for a
+  UR card — both clients receiving receipts under the *same* trade ID with
+  mirrored gave/received fields, totals conserved.
+- **Draw recovery after response loss.** The draw response was killed at
+  the response stage (server already committed). The client kept the
+  pending command in IndexedDB; on reload its *only* game request was the
+  resend with the **identical requestId**, and the server returned the
+  cached result — exactly one card, daily counter at 1, one history entry.
+  No double draw. The perform/recover machinery works as designed.
+- **Boot traffic.** First load contacts only the site's own functions
+  (`game`, plus the `live` poll). No third-party trackers or analytics.
+
 ## Pointers
 
 - [API.md](API.md) — endpoint/action map, code-derived vs measured.
